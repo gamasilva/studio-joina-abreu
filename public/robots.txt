@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://studiojoinaabreu.com.br/sitemap.xml

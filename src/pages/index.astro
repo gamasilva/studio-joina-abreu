@@ -1,11 +1,541 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import '../styles/global.css';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Importação das imagens para otimização pelo Astro
+import fotoPerfil from '../assets/fotodeperfil.png';
+import logoStudio from '../assets/logo.png';
+import fotoJoinaFisioterapeuta from '../assets/fotodasessaoCONHECAADOUTORA.png';
+import pilatesCapa from '../assets/pilates3.jpg';
+import rpgCapa from '../assets/RPG.jpg';
+
+// Imagens da Galeria (Pilates)
+import pilates1 from '../assets/gallery/pilates.jpg';
+import pilates2 from '../assets/gallery/pilates4.jpg';
+import pilates4 from '../assets/gallery/pilates5.jpg';
+import pilates5 from '../assets/gallery/pilates6.jpg';
+import pilates6 from '../assets/gallery/pilates7.jpg';
+
+// Studio Joina Abrêu - Constantes de SEO e Conversão
+const siteUrl = "https://studiojoinaabreu.com.br";
+const whatsappNumber = "5521965138840";
+const whatsappText = encodeURIComponent("Olá, Dra. Joina! Vi o site e gostaria de agendar uma avaliação no Studio Joina Abrêu em Nova Iguaçu.");
+const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
+
+// Schema Markup - LocalBusiness (SEO Local)
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "name": "Studio Joina Abrêu",
+  "alternateName": "Fisioterapia e Pilates em Nova Iguaçu",
+  "image": `${siteUrl}/logo.png`,
+  "@id": `${siteUrl}/#organization`,
+  "url": siteUrl,
+  "telephone": "+55-21-96513-8840",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "R. Âncora, 145",
+    "addressLocality": "Vila de Cava, Nova Iguaçu",
+    "addressRegion": "RJ",
+    "postalCode": "26052-540",
+    "addressCountry": "BR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": -22.6768471,
+    "longitude": -43.4471906
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "08:00",
+    "closes": "20:00"
+  },
+  "sameAs": [
+    "https://www.instagram.com/studiojoinaabreu/"
+  ],
+  "description": "Especialistas em Pilates, Fisioterapia, RPG, Saúde do Idoso e Traumato Ortopedia em Vila de Cava, Nova Iguaçu.",
+  "service": ["Pilates Clássico", "Fisioterapia Traumato Ortopédica", "RPG (Reeducação Postural Global)", "Reabilitação", "Terapias Manuais"]
+};
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="/logo.png" />
+
+  <!-- SEO LOCAL - TÍTULO E DESCRIÇÃO -->
+  <title>Pilates, Fisioterapia e RPG em Nova Iguaçu | Studio Joina Abrêu</title>
+  <meta name="description" content="Especialistas em Pilates, Fisioterapia, RPG, Saúde do Idoso e Traumato Ortopedia em Vila de Cava, Nova Iguaçu. Agende sua avaliação e viva sem dores!" />
+  <link rel="canonical" href={siteUrl} />
+
+  <!-- Open Graph (Facebook/WhatsApp) -->
+  <meta property="og:title" content="Pilates, Fisioterapia e RPG em Nova Iguaçu | Studio Joina Abrêu" />
+  <meta property="og:description" content="Especialistas em Pilates, Fisioterapia, RPG e Saúde do Idoso em Vila de Cava. Agende sua consulta no Studio Joina Abrêu!" />
+  <meta property="og:image" content={`${siteUrl}/logo.png`} />
+  <meta property="og:url" content={siteUrl} />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pilates, Fisioterapia e RPG em Nova Iguaçu | Studio Joina Abrêu" />
+  <meta name="twitter:description" content="Especialistas em Pilates, Fisioterapia e RPG em Vila de Cava. Viva sem dores em Nova Iguaçu!" />
+  <meta name="twitter:image" content={`${siteUrl}/logo.png`} />
+
+  <!-- Schema.org - LocalBusiness -->
+  <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+
+  <!-- Preload Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3 {
+      font-family: 'Outfit', sans-serif;
+    }
+    .video-overlay-gradient {
+        background: linear-gradient(0deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-primary/15 via-white to-white bg-fixed text-graytext antialiased min-h-screen">
+  
+  <!-- Floating Navbar -->
+  <header class="fixed top-4 left-0 right-0 z-50 pointer-events-none">
+    <div class="max-w-4xl mx-auto px-4 pointer-events-auto">
+      <nav class="bg-white/85 backdrop-blur-xl border border-white/40 shadow-2xl rounded-full px-6 h-16 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-2" aria-label="Home Studio Joina Abrêu">
+          <div class="w-10 h-10 rounded-full overflow-hidden border border-primary/20 bg-white">
+            <Image 
+              src={logoStudio} 
+              alt="Logo oficial do Studio Joina Abrêu em Nova Iguaçu" 
+              width={40} 
+              height={40}
+              loading="eager"
+              class="w-full h-full object-cover"
+              format="webp"
+            />
+          </div>
+          <span class="font-bold text-dark text-sm sm:text-base hidden sm:block tracking-tight">Studio Joina Abrêu</span>
+        </a>
+        
+        <!-- Links Rápidos -->
+         <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-dark/70">
+            <a href="#servicos" class="hover:text-primary transition-colors">Serviços</a>
+            <a href="#galeria" class="hover:text-primary transition-colors">Galeria</a>
+            <a href="#especialista" class="hover:text-primary transition-colors">A Doutora</a>
+            <a href="#localizacao" class="hover:text-primary transition-colors">Localização</a>
+         </div>
+
+        <!-- CTA Principal -->
+        <a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="bg-primary text-white px-5 py-2 rounded-full font-bold text-xs sm:text-sm hover:scale-105 active:scale-95 transition-all shadow-lg">
+          Agendar em Nova Iguaçu
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section (H1 Único) -->
+    <section class="pt-28 pb-0 md:pt-48 md:pb-0 relative overflow-hidden bg-transparent">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center text-center md:text-left">
+          
+          <!-- Cópia e Botão (Sempre primeiro no HTML e no Mobile) -->
+          <div class="max-w-2xl pt-10 pb-4 md:py-20 order-1">
+            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-dark leading-tight mb-6">
+              Corpo Forte, Postura Alinhada e uma Vida <span class="text-primary">Sem Dores</span>.
+            </h1>
+            <p class="text-xl text-graytext mb-10 leading-relaxed md:max-w-xl">
+              Descubra como o Pilates e a Fisioterapia humanizada em Nova Iguaçu podem transformar a sua relação com o seu próprio corpo.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 items-center md:items-start">
+               <a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full sm:w-auto px-10 py-5 bg-primary hover:bg-primary-hover text-white font-bold text-xl rounded-full transition-all hover:scale-105 shadow-xl">
+                  Quero Viver Sem Dores
+                   <svg class="ml-2 w-6 h-6" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.488-1.761-1.665-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                </a>
+            </div>
+          </div>
+
+          <!-- Foto Otimizada com Alt SEO (Segundo no Mobile) -->
+          <div class="order-2 flex justify-center items-end self-end h-full">
+            <Image 
+              src={fotoPerfil} 
+              alt="Dra. Joina Abrêu, especialista em Fisioterapia e Pilates em Nova Iguaçu, em Vila de Cava" 
+              width={600} 
+              height={800}
+              loading="eager"
+              class="w-full h-auto max-w-[450px] md:max-w-full drop-shadow-2xl translate-y-[2px]"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clínica Especializada (H2 SEO Local) -->
+    <section class="py-20 md:py-32 relative z-20 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-20">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark mb-6 tracking-tight">Referência em Saúde em <span class="text-primary">Vila de Cava</span></h2>
+          <p class="text-xl text-graytext">O Studio Joina Abrêu é a clínica mais completa da <strong>Baixada Fluminense</strong> para quem busca reabilitação e bem-estar em <strong>Nova Iguaçu</strong>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div class="bg-white/85 rounded-3xl p-10 border border-white shadow-xl">
+            <h3 class="text-2xl font-bold text-dark mb-4">Combate a Dores</h3>
+            <p class="text-graytext leading-relaxed">Tratamos dores crônicas de coluna, lombar e articulações com as melhores técnicas de <strong>Fisioterapia em Nova Iguaçu</strong>.</p>
+          </div>
+
+          <div class="bg-white/85 rounded-3xl p-10 border border-white shadow-xl">
+             <h3 class="text-2xl font-bold text-dark mb-4">Correção Postural</h3>
+            <p class="text-graytext leading-relaxed">Referência em <strong>RPG (Reeducação Postural Global)</strong> em Vila de Cava, devolvendo o equilíbrio ao seu corpo.</p>
+          </div>
+
+          <div class="bg-white/85 rounded-3xl p-10 border border-white shadow-xl">
+            <h3 class="text-2xl font-bold text-dark mb-4">Saúde do Idoso</h3>
+            <p class="text-graytext leading-relaxed">Programas específicos para a <strong>Saúde do Idoso</strong>, garantindo autonomia e mobilidade na terceira idade.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria Dinâmica -->
+    <section class="py-20 md:py-32" id="galeria">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-20">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark tracking-tight mb-4">Ambiente de Excelência em Nova Iguaçu</h2>
+        <p class="text-xl text-graytext">Veja o cuidado real em cada aula de <strong>Pilates clássico em Vila de Cava</strong>.</p>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <!-- Video Vertical 9:16 -->
+            <div class="row-span-2 aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border border-white group relative">
+                <video 
+                    class="w-full h-full object-cover" 
+                    autoplay 
+                    muted 
+                    loop 
+                    playsinline
+                    poster="/pilates7.jpg"
+                >
+                    <source src="/videopilateshomem.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeos.
+                </video>
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-all duration-500"></div>
+                <div class="absolute bottom-6 left-6">
+                    <span class="bg-primary text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Resultados Reais</span>
+                </div>
+            </div>
+
+            <div class="aspect-square rounded-3xl overflow-hidden shadow-lg border border-white/20 hover:scale-105 transition-transform duration-500">
+                <Image src={pilates1} alt="Paciente praticando Pilates no Studio Joina Abrêu na Vila de Cava, Nova Iguaçu" class="w-full h-full object-cover" />
+            </div>
+            <div class="aspect-square rounded-3xl overflow-hidden shadow-lg border border-white/20 hover:scale-105 transition-transform duration-500">
+                <Image src={pilates2} alt="Studio Joina Abrêu: Fisioterapia e Pilates de alta qualidade na Baixada Fluminense" class="w-full h-full object-cover" />
+            </div>
+            <div class="aspect-square rounded-3xl overflow-hidden shadow-lg border border-white/20 hover:scale-105 transition-transform duration-500">
+                <Image src={pilates4} alt="Equipamentos de Pilates clássico em Nova Iguaçu" class="w-full h-full object-cover" />
+            </div>
+            <div class="aspect-square rounded-3xl overflow-hidden shadow-lg border border-white/20 hover:scale-105 transition-transform duration-500">
+                <Image src={pilates5} alt="Sessão de RPG para correção postural em Vila de Cava" class="w-full h-full object-cover" />
+            </div>
+            <div class="aspect-square rounded-3xl overflow-hidden shadow-lg border border-white/20 hover:scale-105 transition-transform duration-500">
+                <Image src={pilates6} alt="Dra. Joina Abrêu realizando atendimento de Fisioterapia em Nova Iguaçu" class="w-full h-full object-cover" />
+            </div>
+             <div class="aspect-square rounded-3xl overflow-hidden shadow-lg border border-white/20 hover:scale-105 transition-transform duration-500">
+                <Image src={pilatesCapa} alt="Aula personalizada de Pilates em Nova Iguaçu" class="w-full h-full object-cover" />
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nossos Serviços de Reabilitação (H2 SEO) -->
+    <section class="py-20 md:py-32 bg-transparent" id="servicos">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-20 text-balance">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark mb-6 tracking-tight">Serviços de Reabilitação e Saúde na <span class="text-primary tracking-tight">Baixada Fluminense</span></h2>
+          <p class="text-xl text-graytext">Tratamentos especializados para quem busca <strong>Fisioterapia e Pilates em Nova Iguaçu</strong>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <!-- Pilates -->
+          <article class="bg-white/90 rounded-3xl overflow-hidden shadow-lg group hover:shadow-2xl transition-all duration-300 border border-white relative">
+            <div class="h-80 overflow-hidden relative">
+               <video 
+                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    autoplay 
+                    muted 
+                    loop 
+                    playsinline
+                    poster="/pilates3.jpg"
+                >
+                    <source src="/videopílates.mp4" type="video/mp4">
+                </video>
+               <div class="absolute inset-0 video-overlay-gradient"></div>
+               <div class="absolute bottom-6 left-6 text-white text-nowrap">
+                  <h3 class="text-2xl font-bold tracking-tight">Pilates em Nova Iguaçu</h3>
+                  <p class="text-sm opacity-90">Fortalecimento e Controle</p>
+               </div>
+            </div>
+            <div class="p-10">
+              <p class="text-graytext leading-relaxed">Nossas aulas de <strong>Pilates clássico em Vila de Cava</strong> são focadas em ganho de flexibilidade e força muscular para todas as idades.</p>
+            </div>
+          </article>
+
+          <!-- RPG -->
+          <article class="bg-white/90 rounded-3xl overflow-hidden shadow-lg group hover:shadow-2xl transition-all duration-300 border border-white">
+            <div class="h-80 overflow-hidden relative text-nowrap">
+                <Image src={rpgCapa} alt="RPG (Reeducação Postural Global) em Nova Iguaçu na clínica Joina Abrêu" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-dark/40 to-transparent"></div>
+                 <div class="absolute bottom-6 left-6 text-white">
+                  <h3 class="text-2xl font-bold tracking-tight">RPG - Vila de Cava</h3>
+                  <p class="text-sm opacity-90">Correção e Prevenção</p>
+               </div>
+            </div>
+            <div class="p-10">
+              <p class="text-graytext leading-relaxed">Tratamento de <strong>RPG em Nova Iguaçu</strong> para correção definitiva de desvios posturais e alívio imediato de tensões.</p>
+            </div>
+          </article>
+
+          <!-- Fisioterapia -->
+          <article class="bg-white/90 rounded-3xl overflow-hidden shadow-lg group hover:shadow-2xl transition-all duration-300 border border-white">
+            <div class="h-80 overflow-hidden relative">
+               <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=400&h=300&auto=format&fit=crop" alt="Pós-graduação em Traumato Ortopedia e Terapias Manuais em Nova Iguaçu" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+               <div class="absolute inset-0 bg-gradient-to-t from-dark/40 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 text-white">
+                  <h3 class="text-2xl font-bold tracking-tight">Fisioterapia Clínica</h3>
+                  <p class="text-sm opacity-90">Reabilitação Avançada</p>
+               </div>
+            </div>
+            <div class="p-10">
+              <p class="text-graytext leading-relaxed">Especialistas em <strong>Traumato Ortopedia</strong> e <strong>Terapias Manuais</strong> para uma recuperação acelerada em Nova Iguaçu.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prova Social / Depoimentos (Seção de Credibilidade) -->
+    <section class="py-20 md:py-32 relative z-20 overflow-hidden" id="depoimentos">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-20 text-balance">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark mb-6 tracking-tight">Vidas Transformadas em <span class="text-primary tracking-tight">Nova Iguaçu</span></h2>
+          <p class="text-xl text-graytext">Nenhum prêmio vale mais do que a qualidade de vida devolvida aos nossos pacientes em Vila de Cava e região da Baixada Fluminense.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Depoimento 1 -->
+          <div class="bg-white/85 backdrop-blur-md rounded-[2.5rem] p-10 border border-white shadow-xl flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300">
+            <div>
+              <div class="flex gap-1 text-yellow-500 mb-6">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <p class="text-graytext text-lg italic tracking-wide leading-relaxed mb-8">
+                "Sofri por anos com dores agudas na lombar e ciático. Depois de algumas sessões de RPG e Fisioterapia com a Dra. Joina em Vila de Cava, renasci. Profissional super atenciosa!"
+              </p>
+            </div>
+            <div class="flex items-center gap-4 mt-auto">
+              <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary font-extrabold text-xl uppercase shadow-inner">M</div>
+              <div>
+                <h4 class="font-bold text-dark tracking-tight">Marcos A.</h4>
+                <p class="text-sm text-gray-500 font-medium">Paciente de RPG e Fisioterapia</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Depoimento 2 -->
+          <div class="bg-white/85 backdrop-blur-md rounded-[2.5rem] p-10 border border-white shadow-xl flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300">
+            <div>
+              <div class="flex gap-1 text-yellow-500 mb-6">
+                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <p class="text-graytext text-lg italic tracking-wide leading-relaxed mb-8">
+                "O Studio Joina é diferenciado. Comecei no Pilates para tratar uma lesão do esporte e hoje faço pela minha saúde geral! Ambiente maravilhoso e equipamentos top aqui em Nova Iguaçu."
+              </p>
+            </div>
+            <div class="flex items-center gap-4 mt-auto">
+              <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary font-extrabold text-xl uppercase shadow-inner">P</div>
+              <div>
+                <h4 class="font-bold text-dark tracking-tight">Paula M.</h4>
+                <p class="text-sm text-gray-500 font-medium">Aluna de Pilates Clássico</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Depoimento 3 -->
+          <div class="bg-white/85 backdrop-blur-md rounded-[2.5rem] p-10 border border-white shadow-xl flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300">
+            <div>
+              <div class="flex gap-1 text-yellow-500 mb-6">
+                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <p class="text-graytext text-lg italic tracking-wide leading-relaxed mb-8">
+                "Procurei a clínica para tratamento de Traumato Ortopedia após um acidente. O cuidado humanizado e a evolução rápida foram inacreditáveis. Muito obrigada por devolver minha mobilidade!"
+              </p>
+            </div>
+            <div class="flex items-center gap-4 mt-auto">
+              <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary font-extrabold text-xl uppercase shadow-inner">S</div>
+              <div>
+                <h4 class="font-bold text-dark tracking-tight">Suelen R.</h4>
+                <p class="text-sm text-gray-500 font-medium">Paciente de Traumato Ortopedia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conheça a Dra. Joina Abrêu (H2 SEO) -->
+    <section class="py-20 md:py-32" id="especialista">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center gap-16 bg-white/70 backdrop-blur-xl rounded-[3rem] p-10 md:p-20 shadow-xl border border-white">
+          <div class="flex-shrink-0">
+             <Image 
+                src={fotoJoinaFisioterapeuta} 
+                alt="Dra. Joina Abrêu, referência em Fisioterapia e Pilates em Vila de Cava, Nova Iguaçu" 
+                width={320} 
+                height={320}
+                class="w-56 h-56 sm:w-80 sm:h-80 rounded-full object-cover border-[10px] border-white shadow-2xl mx-auto" 
+             />
+          </div>
+          <div class="text-center md:text-left">
+            <h2 class="text-4xl font-extrabold text-dark mb-4 tracking-tight">Conheça a Dra. Joina Abrêu</h2>
+            <p class="text-xl font-semibold text-primary mb-8 tracking-wide uppercase italic">Especialista em Fisioterapia na Baixada Fluminense</p>
+            
+            <p class="text-xl text-graytext mb-8 leading-relaxed">
+              Com pós-graduação em <strong>Traumato Ortopedia</strong>, <strong>Saúde do Idoso</strong> e <strong>Terapia Intensiva (UTI)</strong>, a Dra. Joina Abrêu é a maior referência em <strong>Vila de Cava</strong> para quem busca reabilitação de alto nível em <strong>Nova Iguaçu</strong>.
+            </p>
+
+            <div class="mb-10 text-left">
+                <h4 class="font-bold text-dark mb-4 text-xl tracking-tight">Formação e Qualificações:</h4>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-3 text-graytext">
+                        <span class="w-2 h-2 rounded-full bg-primary/40"></span>
+                        <span class="font-semibold text-dark">Graduação em Fisioterapia</span> - Referência em tratamentos manuais.
+                    </li>
+                    <li class="flex items-center gap-3 text-graytext">
+                        <span class="w-2 h-2 rounded-full bg-primary/40"></span>
+                        <span class="font-semibold text-dark">Pós-graduação em Traumato Ortopedia</span> (ênfase em terapias manuais em Nova Iguaçu).
+                    </li>
+                    <li class="flex items-center gap-3 text-graytext">
+                        <span class="w-2 h-2 rounded-full bg-primary/40"></span>
+                        <span class="font-semibold text-dark">Pós-graduação em Terapia Intensiva (UTI)</span>.
+                    </li>
+                    <li class="flex items-center gap-3 text-graytext">
+                        <span class="w-2 h-2 rounded-full bg-primary/40"></span>
+                        <span class="font-semibold text-dark">Pós-graduação em Saúde do Idoso</span> em Vila de Cava.
+                    </li>
+                    <li class="flex items-center gap-3 text-graytext">
+                        <span class="w-2 h-2 rounded-full bg-primary/40"></span>
+                        <span class="font-semibold text-dark">Pós-graduação em Pilates</span> clínico e clássico.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="inline-block px-8 py-3 bg-primary text-white rounded-full font-bold shadow-md">
+              Crefito: [INSERIR CREFITO]
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Localização e NAP -->
+    <section class="py-20 md:py-32" id="localizacao">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark mb-6 tracking-tight">Como Chegar ao Studio em Vila de Cava</h2>
+            <p class="text-xl text-graytext">Fácil acesso para quem vem de toda a região de <strong>Nova Iguaçu</strong>.</p>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 bg-dark rounded-[3rem] overflow-hidden shadow-2xl">
+            <div class="p-12 md:p-20 flex flex-col justify-center text-white">
+              <h3 class="text-3xl font-bold mb-10 tracking-tight">Studio Joina Abrêu</h3>
+              <address class="not-italic space-y-8 mb-12">
+                  <div class="flex items-start gap-4">
+                      <div class="text-primary"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg></div>
+                      <p class="text-gray-300">R. Âncora, 145 - Vila de Cava<br/>Nova Iguaçu - RJ, 26052-540</p>
+                  </div>
+                  <div class="flex items-start gap-4">
+                    <div class="text-primary"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.488-1.761-1.665-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></div>
+                    <p class="text-gray-300">WhatsApp: (21) 96513-8840</p>
+                </div>
+              </address>
+              <a href={whatsappLink} target="_blank" class="bg-primary hover:bg-white hover:text-primary text-white px-10 py-5 rounded-full font-bold text-xl transition-all text-center shadow-lg">Agendar Agora em Nova Iguaçu</a>
+            </div>
+            <div class="h-[400px] md:h-auto overflow-hidden">
+               <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3681.381252018551!2d-43.447190600000006!3d-22.6768471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x99697b335e4863%3A0x4efeabf38289d152!2sStudio%20Joina%20Abr%C3%AAu!5e0!3m2!1spt-BR!2sbr!4v1773846917379!5m2!1spt-BR!2sbr" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                aria-label="Mapa de localização do Studio Joina Abrêu em Nova Iguaçu"
+                referrerpolicy="no-referrer-when-downgrade">
+               </iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <footer class="py-16 bg-white/30 border-t border-white/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-12 text-center md:text-left">
+        <a href="/" class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full overflow-hidden border border-primary/20 bg-white">
+                <Image src={logoStudio} alt="Logotipo Studio Joina Abrêu" width={48} height={48} loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <span class="font-bold text-2xl text-dark uppercase tracking-tighter">Studio Joina Abrêu</span>
+        </a>
+        <div class="flex flex-col gap-2">
+            <h4 class="font-bold text-dark text-lg">Links Rápidos</h4>
+            <nav class="flex gap-8 font-semibold text-dark/70">
+                <a href="#servicos" class="hover:text-primary">Serviços</a>
+                <a href="#galeria" class="hover:text-primary">Galeria</a>
+                <a href={whatsappLink} target="_blank" class="hover:text-primary">Agendar Aula de Pilates</a>
+            </nav>
+        </div>
+      </div>
+      
+      <div class="mt-16 border-t border-dark/5 pt-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <address class="not-italic text-sm text-graytext leading-relaxed">
+            <strong>Studio Joina Abrêu - Fisioterapia e Pilates em Nova Iguaçu</strong><br/>
+            R. Âncora, 145 - Vila de Cava, Nova Iguaçu - RJ<br/>
+            CEP: 26052-540 | (21) 96513-8840
+          </address>
+          <div class="text-center md:text-right text-sm text-gray-400">
+              <p>&copy; {new Date().getFullYear()} Studio Joina Abrêu. Todos os direitos reservados. Vila de Cava, Nova Iguaçu - Baixada Fluminense.</p>
+          </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
